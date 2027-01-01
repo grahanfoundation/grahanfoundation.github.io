@@ -1,0 +1,158 @@
+@font-face{font-family:Marcellus;src:url(fonts/marcellus.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Anek Latin";src:url(fonts/anek-latin.woff2) format("woff2");font-weight:100 800;font-display:swap}
+@font-face{font-family:"Tiro Grahan";src:url(fonts/tiro-grahan.woff2) format("woff2");font-display:swap}
+
+:root{
+  --navy:#0c1733;      /* night, from the logo */
+  --ink:#14213d;
+  --gold:#e5a33c;      /* the sun */
+  --rose:#b9264a;      /* Project Mau */
+  --plum:#54294b;
+  --green:#0b6b17;     /* VittaEdu */
+  --p:0;               /* eclipse progress, 0 night to 1 day; set by script.js */
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);background:#fff;font:400 1.125rem/1.6 "Anek Latin",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,dl,dd{margin:0}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(2.5rem,5.2vw,4.6rem)}
+h2{font-size:clamp(2rem,4vw,3.4rem)}
+h3{font-size:clamp(1.75rem,3vw,2.6rem)}
+p{max-width:58ch}
+img{display:block;max-width:100%;height:auto}
+.wrap{width:min(1180px,100% - 2*clamp(20px,5vw,64px));margin-inline:auto}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.skip{position:fixed;left:12px;top:-80px;z-index:50;padding:12px 18px;background:#fff;color:var(--ink)}
+.skip:focus{top:12px}
+
+/* buttons */
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:10px 24px;border-radius:50px;background:var(--ink);color:#fff;font-weight:600;line-height:1.2;text-decoration:none}
+.btn:hover{text-decoration:underline;text-underline-offset:4px}
+.btn.gold{background:var(--gold);color:var(--navy)}
+.btn.line{background:none;box-shadow:inset 0 0 0 1.5px #ffffff99}
+
+/* header */
+.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:10px clamp(20px,5vw,64px);color:#fff}
+.top.on-day{color:var(--ink)}
+.top.solid{background:#fff;color:var(--ink);box-shadow:0 1px 0 #14213d1f}
+.brand{display:flex;align-items:center;gap:10px;min-height:44px;font:400 1.3rem/1 Marcellus,Georgia,serif;color:inherit;text-decoration:none}
+.brand img{width:62px;height:62px}
+.by-day,.top.on-day .by-night,.top.solid .by-night{display:none}
+.top.on-day .by-day,.top.solid .by-day{display:block}
+.top nav{display:flex;gap:8px}
+.top nav a{display:flex;align-items:center;min-height:44px;padding:0 14px;color:inherit;font-weight:500;text-decoration:none}
+.top nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.menu{display:none;min-height:44px;padding:0 18px;border:1.5px solid;border-radius:50px;background:none;color:inherit;font:600 1rem/1 "Anek Latin",sans-serif}
+
+/* the eclipse: scrolling moves the moon off the sun and brings the day */
+.stage{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;color:#fff;background:var(--navy);
+  --s:min(33vw,50vh);--x:73%;--y:34.5%}
+.night,.day{position:absolute;inset:0}
+.night{background:
+  radial-gradient(1.5px 1.5px at 12% 18%,#fff,#0000),radial-gradient(1px 1px at 27% 9%,#fff,#0000),
+  radial-gradient(1.5px 1.5px at 41% 22%,#fffc,#0000),radial-gradient(1px 1px at 52% 7%,#fff,#0000),
+  radial-gradient(1.5px 1.5px at 93% 14%,#fff,#0000),radial-gradient(1px 1px at 96% 52%,#fffc,#0000),
+  radial-gradient(1px 1px at 6% 44%,#fffc,#0000),radial-gradient(1.5px 1.5px at 48% 63%,#fffa,#0000),
+  linear-gradient(#0c1733 20%,#1c2f5c 65%,#5a5274 88%)}
+.day{background:linear-gradient(#9cc4e6,#d9e6ea 55%,#ffe3ad 92%);opacity:var(--p)}
+.eclipse{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2)}
+.eclipse i{position:absolute;inset:0;border-radius:50%}
+.corona{inset:-75%!important;background:radial-gradient(closest-side,#fff0 38%,#ffdf9ecc 40%,#f0a93f66 50%,#e5a33c26 70%,#0000)}
+.sun{background:#ffd98a;background:radial-gradient(circle at 62% 38%,#fff3d1,#ffd374 55%,#f3b244)}
+.moon{background:radial-gradient(circle at 70% 30%,#1b2a50,#0a1430 60%);transform:translate(calc(-3% - 135%*var(--p)),calc(2.5% - 62%*var(--p)));opacity:calc((1 - var(--p))*2.6)}
+.spark{inset:auto!important;left:86%!important;top:14%!important;width:0;height:0;opacity:calc(1 - 4*var(--p))}
+.spark::before,.spark::after{content:"";position:absolute;border-radius:50%;translate:-50% -50%}
+.spark::before{width:calc(var(--s)*.5);height:calc(var(--s)*.5);background:radial-gradient(closest-side,#fff,#ffe9b8 14%,#ffc86a55 38%,#0000)}
+.spark::after{width:calc(var(--s)*1.1);height:3px;rotate:-38deg;background:radial-gradient(closest-side,#fff,#ffd58a88 40%,#0000)}
+.hill{position:absolute;left:0;bottom:-1px;width:100%;height:20%;fill:var(--navy)}
+.friends{position:absolute;left:var(--x);bottom:12.6%;height:24%;translate:-78% 0;fill:var(--navy)}
+.say{position:absolute;left:max(clamp(20px,5vw,64px),50% - 590px);top:50%;width:min(46%,600px);translate:0 -54%}
+.say>p{margin-top:22px;font-size:1.25rem;line-height:1.5}
+.second{color:var(--ink)}
+.second .word{margin:0 0 18px;font-size:1.25rem}
+.word span{margin-right:8px;font:400 2.6rem/1 "Tiro Grahan",serif;vertical-align:-.08em}
+.js .sky{height:210vh}
+.js .stage{position:sticky;top:0}
+.js .first{opacity:calc(1 - 2.6*var(--p))}
+.js .second{opacity:calc((var(--p) - .5)*4)}
+.js .sky:not(.is-day) .second,.js .sky.is-day .first{visibility:hidden}
+
+/* impact */
+.impact{padding:clamp(56px,8vw,104px) 0;color:#fff;background:var(--navy)}
+.impact h2{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 24px;font-size:clamp(1.6rem,3vw,2.5rem)}
+.impact strong{font-size:clamp(4.2rem,11vw,8.5rem);font-weight:400;line-height:1;color:var(--gold)}
+
+/* projects */
+.intro{padding:clamp(64px,9vw,120px) 0 clamp(36px,5vw,64px)}
+.intro h2{max-width:18ch}
+article .wrap{display:grid;grid-template-columns:5fr 7fr;gap:clamp(32px,7vw,100px);align-items:center;padding:clamp(48px,7vw,96px) 0}
+article p{margin:18px 0 28px}
+.mau{background:#fbdde4;color:var(--plum)}
+.mau img{width:min(100%,360px);margin-inline:auto}
+.mau .btn{background:var(--rose)}
+.shwan{background:#3b1d3c;color:#fff}
+.shwan .wrap{grid-template-columns:7fr 5fr}
+.shwan img{width:min(100%,380px);margin-inline:auto}
+.shwan .btn{background:var(--gold);color:var(--navy)}
+.edu{background:#dcf1d3}
+.edu .wrap{grid-template-columns:6fr 6fr}
+.edu img{order:-1;width:min(100%,480px);margin-inline:auto}
+.edu .btn{background:var(--green)}
+.hirkani{background:#0f4a5c;color:#fff}
+.hirkani .wrap{grid-template-columns:7fr 5fr}
+.hirkani img{width:min(100%,420px);margin-inline:auto}
+.hirkani .btn{background:var(--gold);color:var(--navy)}
+.hirkani .note{margin:20px 0 0;font-size:1rem}
+
+/* team */
+.team .wrap{display:grid;grid-template-columns:7fr 5fr;gap:clamp(32px,7vw,100px);align-items:center;padding:clamp(64px,9vw,120px) 0}
+.team img{order:2;width:min(100%,440px);margin-inline:auto;mix-blend-mode:multiply}
+.team p{margin-top:22px}
+.people{display:flex;flex-wrap:wrap;gap:20px 48px;margin:32px 0 0;padding:0;list-style:none}
+.people strong{display:block;font:400 1.6rem/1.3 Marcellus,Georgia,serif}
+
+/* contact and footer */
+.contact{padding:clamp(64px,9vw,120px) 0;background:var(--gold);color:var(--navy)}
+.contact h2{max-width:20ch}
+.mail{display:inline-block;margin-top:24px;color:inherit;font-size:clamp(1.25rem,3vw,2rem);font-weight:600;text-underline-offset:6px;text-decoration-thickness:2px;overflow-wrap:anywhere}
+.contact :focus-visible{outline-color:var(--navy)}
+footer{padding:44px 0;background:var(--navy);color:#dfe5f2;font-size:1rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px 48px}
+.name{font:400 1.5rem/1.2 Marcellus,Georgia,serif;color:#fff}
+dt{color:#a9b6d3}
+
+@media(max-width:860px){
+  .js .menu{display:block}
+  .js .top nav{position:absolute;top:100%;left:12px;right:12px;display:none;flex-direction:column;gap:0;padding:8px;background:#fff;color:var(--ink);border-radius:16px;box-shadow:0 12px 40px #0c173340}
+  .js .top nav.open{display:flex}
+  .top nav a{min-height:48px}
+  .brand{gap:8px;font-size:1.2rem}.brand img{width:52px;height:52px}
+  html:not(.js) .top{position:absolute;flex-wrap:wrap}
+  .stage{--s:min(44vw,20vh);--x:68%;--y:62.5%;min-height:620px}
+  .say{top:96px;right:20px;width:auto;translate:none}
+  .say>p{margin-top:14px;font-size:1.1rem}
+  .acts{margin-top:20px}
+  .friends{height:17.5%;bottom:9%;translate:-70% 0}
+  .hill{height:14%}
+  h1{font-size:clamp(2.1rem,9.4vw,3.4rem)}
+  article .wrap,.shwan .wrap,.hirkani .wrap,.edu .wrap,.team .wrap{grid-template-columns:minmax(0,1fr)}
+  .mau img{width:220px;margin-inline:0}
+  .shwan img,.hirkani img{order:-1;width:230px;margin-inline:0}
+  .hirkani img{width:260px}
+  .first .acts{gap:10px}.first .btn{min-height:46px;padding:8px 17px;font-size:1.05rem}
+  .team img{order:0;width:260px;margin-inline:0}
+}
+@media(max-width:860px) and (max-height:760px){
+  .stage{--s:17vh;--y:68.5%}
+  .friends{height:12.5%}
+}
+/* no scroll animation: night stays night, the purpose sits below it */
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .sky{height:auto}.js .stage{position:relative}
+  .js .second{display:none}
+}
+html:not(.js) .second{display:none}
+.nb{white-space:nowrap}
